@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════
+   ROYAL AURA — Fieldify Design System
+   Deep Glassmorphic · Emerald × Gold
+   ══════════════════════════════════════════════ */
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+
+  /* ── Light Mode (Clean Slate) ── */
+  --background:   210 20% 98%;
+  --foreground:   222 47% 10%;
+
+  /* Emerald Primary */
+  --primary:              150 80% 34%;
+  --primary-foreground:   0   0% 100%;
+
+  --secondary:            210 30% 94%;
+  --secondary-foreground: 222 47% 11%;
+
+  --muted:                210 30% 94%;
+  --muted-foreground:     215 16% 46%;
+
+  --accent:               150 70% 92%;
+  --accent-foreground:    150 80% 30%;
+
+  --destructive:          0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 214 32% 88%;
+  --input:  214 32% 88%;
+  --ring:   150 80% 34%;
+  --radius: 0.875rem;
+}
+
+/* ── Royal Aura: Dark Mode ── */
+.dark {
+  --background:   224 28% 7%;
+  --foreground:   213 30% 93%;
+
+  /* Emerald glow in dark */
+  --primary:              150 70% 42%;
+  --primary-foreground:   0   0% 100%;
+
+  --secondary:            224 25% 12%;
+  --secondary-foreground: 213 30% 90%;
+
+  --muted:                224 25% 12%;
+  --muted-foreground:     217 20% 55%;
+
+  --accent:               150 40% 10%;
+  --accent-foreground:    150 70% 46%;
+
+  --destructive:          0 55% 38%;
+  --destructive-foreground: 0 0% 97%;
+
+  --border: 224 25% 16%;
+  --input:  224 25% 14%;
+  --ring:   150 70% 42%;
+
+  /* Glow custom properties */
+  --glow-primary: 0 0 30px hsl(150 70% 42% / 0.25);
+  --glow-gold:    0 0 24px hsl(45 90% 55% / 0.20);
+}
+
+/* ══════════════════════════════════════════════
+   BASE LAYER
+   ══════════════════════════════════════════════ */
+@layer base {
+  * { @apply border-border; }
+
+  html { color-scheme: light dark; }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    /* Subtle grid texture */
+    background-image: radial-gradient(hsl(var(--muted-foreground)/0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   ROYAL AURA COMPONENT CLASSES
+   ══════════════════════════════════════════════ */
+@layer components {
+
+  /* ── Glass Card  ── */
+  .glass {
+    background: hsl(var(--background) / 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    @apply border border-white/10 shadow-xl;
+  }
+
+  .glass-card {
+    background: hsl(var(--card, var(--background)) / 0.60);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    @apply border border-border/50 shadow-md hover:shadow-xl transition-all duration-300;
+  }
+
+  /* ── Emerald Glow Button ── */
+  .btn-glow {
+    @apply relative overflow-hidden;
+    box-shadow: 0 0 18px hsl(150 70% 42% / 0.35), 0 4px 12px hsl(150 70% 42% / 0.2);
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
+  }
+  .btn-glow:hover {
+    box-shadow: 0 0 28px hsl(150 70% 42% / 0.55), 0 8px 24px hsl(150 70% 42% / 0.3);
+    transform: translateY(-1px);
+  }
+
+  /* ── Gold Accent ── */
+  .gold-text {
+    background: linear-gradient(135deg, hsl(45 90% 55%), hsl(38 95% 65%), hsl(45 90% 55%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Shimmering status badge ── */
+  .badge-live {
+    @apply relative;
+  }
+  .badge-live::before {
+    content: '';
+    @apply absolute inset-0 rounded-full animate-ping;
+    background: hsl(150 70% 42% / 0.4);
+  }
+
+  /* ── Premium Card hover ── */
+  .card-premium {
+    @apply relative overflow-hidden rounded-2xl border border-border/60 bg-card transition-all duration-300;
+  }
+  .card-premium::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, hsl(150 70% 42% / 0.04), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .card-premium:hover::before { opacity: 1; }
+  .card-premium:hover {
+    @apply shadow-2xl -translate-y-0.5;
+    border-color: hsl(150 70% 42% / 0.35);
+  }
+
+  /* ── Nav link active glow ── */
+  .nav-active {
+    @apply text-primary font-semibold;
+    text-shadow: 0 0 12px hsl(150 70% 42% / 0.6);
+  }
+
+  /* ── Stats card ── */
+  .stat-card {
+    @apply glass-card rounded-2xl p-5 flex flex-col gap-2;
+  }
+
+  /* ── Input with glow focus ── */
+  .input-royal {
+    @apply rounded-xl border border-border bg-muted/40 px-4 py-2.5 text-sm outline-none transition-all;
+  }
+  .input-royal:focus {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15);
+  }
+
+  /* ── Section gradient header ── */
+  .section-header {
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(150 60% 55%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   SCROLLBAR
+   ══════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.25);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.45);
+}
+
+/* ══════════════════════════════════════════════
+   ANIMATIONS
+   ══════════════════════════════════════════════ */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, hsl(var(--primary)/0.07) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes float-up {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-float-up {
+  animation: float-up 0.4s ease forwards;
+}
+
+/* ══════════════════════════════════════════════
+   ROYAL: Navbar override
+   ══════════════════════════════════════════════ */
+nav.royal-nav {
+  background: hsl(var(--background) / 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid hsl(var(--border));
+}

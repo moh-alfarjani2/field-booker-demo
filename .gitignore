@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables (NEVER commit real secrets)
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Server generated public assets
+server/public/
+
+# Vite cache
+vite.config.ts.*
+*.tar.gz
+
+# Local agent/editor data
+.local/
+.vscode/
+
+# Temporary scripts (one-time use, not for production)
+manual-db-*.ts
+final-stress-test.ts
+
+# Logs
+*.log
+npm-debug.log*
